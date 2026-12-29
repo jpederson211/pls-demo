@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLS Base Template</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.0.19/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.0.19/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5.0.28/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5.0.28/600.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@theme {
+  /* ---- primitives, Figma token names ---- */
+  --color-carbon-10:#f1f3f6; --color-carbon-80:#262e38; --color-carbon-90:#1a2129;
+  --color-grey-10:#f5f5f5; --color-grey-20:#e5e5e5; --color-grey-30:#d1d1d1;
+  --color-grey-50:#919191; --color-grey-60:#6e6e6e; --color-grey-70:#525252; --color-grey-90:#1f1f1f;
+  --color-blue-10:#e8effb; --color-blue-50:#1f5fd1; --color-blue-60:#1a4fb0; --color-blue-70:#153e8a;
+  --color-green-10:#e6f4ec; --color-green-30:#94cdaa; --color-green-50:#2fa56a; --color-green-80:#1a6e45;
+  --color-amber-10:#fff1cc; --color-amber-90:#5e4200;
+  --color-red-10:#fdecec; --color-red-70:#c62828;
+  --color-teal-10:#e3f1f3; --color-teal-80:#0e5a66;
+  /* unnamed in Figma — temporary names */
+  --color-blue-border:#93b5ef; --color-blue-focus:#bdd2f6; --color-green-icon:#218051;
+  --color-amber-border:#f9d584; --color-amber-icon:#a87400;
+
+  /* ---- semantic aliases ---- */
+  --color-surface:#ffffff;        /* bg-primary       */
+  --color-canvas:#f1f3f6;         /* bg-canvas        */
+  --color-inverse:#262e38;        /* Carbon/80        */
+  --color-subtle:#f1f3f6;         /* icon buttons     */
+  --color-line:#e5e5e5;           /* border-secondary */
+  --color-line-strong:#d1d1d1;    /* Grey/30          */
+  --color-fg:#1f1f1f;             /* text-primary     */
+  --color-fg-muted:#525252;       /* text-secondary   */
+  --color-fg-subtle:#6e6e6e;      /* text-tertiary    */
+  --color-fg-brand:#1a2129;       /* fg-primary       */
+  --color-link:#1f5fd1;
+  --color-accent:#1f5fd1;         /* Blue/50          */
+  --color-accent-strong:#1a4fb0;  /* Blue/60          */
+
+  /* ---- type ---- */
+  --font-plex:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --font-sans:"Open Sans",ui-sans-serif,system-ui,sans-serif;
+  --text-display-lg:3.5rem;   --text-display-lg--line-height:4rem;      --text-display-lg--letter-spacing:-0.02em;
+  --text-display-md:2.75rem;  --text-display-md--line-height:3.25rem;   --text-display-md--letter-spacing:-0.02em;
+  --text-display-sm:2.25rem;  --text-display-sm--line-height:2.75rem;   --text-display-sm--letter-spacing:-0.015em;
+  --text-display-xs:1.5rem;   --text-display-xs--line-height:2rem;      --text-display-xs--letter-spacing:-0.01em;
+  --text-stat-label:1.25rem;  --text-stat-label--line-height:1.75rem;   --text-stat-label--letter-spacing:-0.005em;
+  --text-title:1.125rem;      --text-title--line-height:1.625rem;
+  --text-logo:1.125rem;       --text-logo--line-height:1.5rem;
+  --text-logo-mark:1rem;      --text-logo-mark--line-height:1.25rem;
+  --text-count:1rem;          --text-count--line-height:1.5rem;
+  --text-badge:0.75rem;       --text-badge--line-height:1rem;
+  --text-eyebrow:0.75rem;     --text-eyebrow--line-height:1rem;         --text-eyebrow--letter-spacing:0.06em;
+  --text-eyebrow-sm:0.6875rem;--text-eyebrow-sm--line-height:1rem;      --text-eyebrow-sm--letter-spacing:0.06em;
+  --text-empty-title:1.125rem;--text-empty-title--line-height:1.75rem;
+  --text-ui:1rem;             --text-ui--line-height:1.5rem;
+  --text-body:0.875rem;       --text-body--line-height:1.25rem;
+  --text-body-relaxed:0.875rem;--text-body-relaxed--line-height:1.3125rem;
+  --text-label:0.8125rem;     --text-label--line-height:1.125rem;
+  --text-caption:0.75rem;     --text-caption--line-height:1rem;
+
+  /* ---- spacing, radius, shadow, layout ---- */
+  --spacing:4px;
+  --radius-link:6px; --radius-badge:8px; --radius-sm:10px; --radius-md:12px;
+  --radius-lg:14px; --radius-card:16px; --radius-empty-icon:22px;
+  --radius-panel:24px; --radius-empty:32px;
+  --shadow-menu:0 8px 24px -4px rgb(26 33 41 / .12);
+  --shadow-progress-fill:0 0 14px 1px rgb(47 165 106 / .6);
+  --shadow-progress-knob:0 0 12px rgb(47 165 106 / .7);
+  --shadow-empty-icon:0 6px 14px rgb(17 18 20 / .06);
+  --container-content:1120px; --container-content-sm:358px;
+}
+@layer base { body { font-family: var(--font-sans); } }
+</style>
+<style>
+  /* fallback: keeps icons sane if the Tailwind CDN fails to load. Class utilities win when it does. */
+  svg{width:1.25rem;height:1.25rem;flex:none}
+  .plex{font-family:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif}
+  [data-state]{display:none} [data-state].is-on{display:block}
+  .frame-sm{max-width:390px;margin:0 auto;border-left:1px solid #e5e5e5;border-right:1px solid #e5e5e5}
+</style>
+</head>
+<body class="bg-canvas text-fg">
+
+<!-- ========== DEV CHROME — not part of the template ========== -->
+<div class="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur px-4 py-2 flex flex-wrap items-center gap-2 text-body">
+  <span class="plex font-semibold text-fg-brand mr-2">Base template</span>
+  <span class="text-fg-subtle mr-3">· dev controls, not shipped</span>
+  <div class="flex gap-1" id="states">
+    <button data-go="loaded"  class="st is-sel px-3 h-8 rounded-sm font-semibold">Loaded</button>
+    <button data-go="loading" class="st px-3 h-8 rounded-sm font-semibold">Loading</button>
+    <button data-go="empty"   class="st px-3 h-8 rounded-sm font-semibold">Empty</button>
+    <button data-go="error"   class="st px-3 h-8 rounded-sm font-semibold">Error</button>
+  </div>
+  <button id="w" class="ml-auto px-3 h-8 rounded-sm font-semibold border border-line-strong">Mobile width</button>
+</div>
+
+<div id="app">
+<!-- ========== TOP BAR — desktop 72, mobile 122 incl. tabs ========== -->
+<header class="bg-surface border-b border-line">
+  <div class="mx-auto max-w-[var(--container-content)] px-4 md:px-0 h-[72px] flex items-center gap-4">
+    <div class="flex items-center gap-2">
+      <span class="grid place-items-center size-8 rounded-sm bg-accent text-white plex font-semibold text-logo-mark">P</span>
+      <span class="plex font-semibold text-logo text-fg-brand">PLS</span>
+    </div>
+    <nav class="hidden md:flex items-end gap-6 h-full ml-6">
+      <a class="font-semibold text-ui text-accent-strong border-b-2 border-accent h-full flex items-center px-1">Today</a>
+      <a class="font-semibold text-ui text-fg-muted h-full flex items-center px-1">Properties</a>
+      <a class="font-semibold text-ui text-fg-muted h-full flex items-center px-1">My Outreach</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-[15px]">
+      <button class="plex font-semibold text-body text-fg-brand">Feedback</button>
+      <div class="relative">
+        <button id="avatar" class="font-semibold text-body text-fg-muted flex items-center gap-1">Dana R.
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="menu" class="hidden absolute right-0 mt-2 w-56 p-1 bg-surface rounded-card shadow-menu border border-line">
+          <a class="block px-3 py-2 rounded-sm text-body text-fg hover:bg-canvas">Your week</a>
+          <a class="block px-3 py-2 rounded-sm text-body text-fg hover:bg-canvas">Settings</a>
+          <a class="block px-3 py-2 rounded-sm text-body text-fg hover:bg-canvas">Sign out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="md:hidden flex items-end gap-6 px-4 pt-1 h-[50px] border-t border-line">
+    <a class="font-semibold text-ui text-accent-strong border-b-2 border-accent h-full flex items-center">Today</a>
+    <a class="font-semibold text-ui text-fg-muted h-full flex items-center">Properties</a>
+    <a class="font-semibold text-ui text-fg-muted h-full flex items-center">My Outreach</a>
+  </nav>
+</header>
+
+<main class="mx-auto max-w-[var(--container-content)] px-4 md:px-0 pt-4 md:pt-10 pb-10 md:pb-20">
+
+<!-- ========== STATE: LOADING ========== -->
+<div data-state="loading">
+  <div class="rounded-panel bg-inverse p-5 md:px-9 md:py-8 animate-pulse h-[180px]"></div>
+  <div class="mt-6 md:mt-10 space-y-3">
+    <div class="h-6 w-80 rounded-badge bg-grey-20 animate-pulse"></div>
+    <div class="h-[132px] rounded-card bg-surface border border-line animate-pulse"></div>
+    <div class="h-[132px] rounded-card bg-surface border border-line animate-pulse"></div>
+  </div>
+</div>
+
+<!-- ========== STATE: ERROR ========== -->
+<div data-state="error">
+  <div class="rounded-card bg-surface border border-line p-8 text-center">
+    <div class="mx-auto grid place-items-center size-14 rounded-empty-icon bg-red-10 shadow-empty-icon">
+      <svg class="size-6 text-red-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+    </div>
+    <p class="mt-4 plex font-semibold text-empty-title text-fg">Today didn't load</p>
+    <p class="mt-1 text-body-relaxed text-fg-muted">Something went wrong on our side. Nothing you did.</p>
+    <button class="mt-5 h-12 px-5 rounded-md bg-accent text-white font-semibold text-ui">Try again</button>
+    <p class="mt-3 text-caption text-fg-subtle">error.code = internal</p>
+  </div>
+</div>
+
+<!-- ========== STATE: EMPTY (D-04) ========== -->
+<div data-state="empty">
+  <div class="rounded-card bg-surface border border-line p-8 text-center">
+    <div class="mx-auto grid place-items-center size-20 rounded-empty bg-canvas">
+      <div class="grid place-items-center size-14 rounded-empty-icon bg-surface shadow-empty-icon">
+        <svg class="size-6 text-fg-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </div>
+    </div>
+    <p class="mt-4 font-semibold text-empty-title text-fg">Your top 5 isn't ready yet</p>
+    <p class="mt-1 text-body-relaxed text-fg-muted max-w-sm mx-auto">We're scoring overnight. Your five owners will be here by 6am.</p>
+    <button class="mt-5 h-14 px-5 rounded-lg border border-line-strong font-semibold text-ui text-fg">Open Properties</button>
+    <p class="mt-3 text-caption text-fg-subtle">five_status = not_ready</p>
+  </div>
+</div>
+
+<!-- ========== STATE: LOADED (D-01 Normal) ========== -->
+<div data-state="loaded" class="is-on">
+
+  <!-- notification bar, D-07 You were calling -->
+  <div class="mb-4 rounded-card border-[1.5px] bg-blue-10 border-blue-border py-2 pl-4 pr-3 flex flex-wrap items-center gap-3">
+    <svg class="size-5 shrink-0 text-blue-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4m0 4h.01"/><circle cx="12" cy="12" r="9"/></svg>
+    <p class="font-semibold text-ui text-blue-70">You were calling Marisol Vega</p>
+    <button class="ml-auto h-8 px-3 rounded-sm bg-carbon-90 text-white font-semibold text-body">Resume</button>
+  </div>
+
+  <!-- dark touches panel -->
+  <section class="rounded-panel bg-inverse p-5 md:px-9 md:py-8">
+    <div class="flex flex-wrap items-end gap-7 md:gap-10">
+      <div>
+        <p class="plex font-semibold text-eyebrow uppercase text-white/60">Today's touches</p>
+        <p class="mt-2 plex font-semibold text-display-sm md:text-display-lg text-white">8
+          <span class="plex font-semibold text-stat-label text-white/90">of 75 touches</span>
+        </p>
+      </div>
+      <div>
+        <p class="plex font-semibold text-eyebrow uppercase text-white/60">Remaining</p>
+        <p class="mt-2 plex font-semibold text-display-xs md:text-display-md text-white">67
+          <span class="plex font-semibold text-stat-label text-white/90">to go</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- progress -->
+    <div class="mt-7">
+      <div class="relative h-2 rounded-full bg-white/10">
+        <div class="absolute inset-y-0 left-0 rounded-full shadow-[var(--shadow-progress-fill)]"
+             style="width:10.6%;background:linear-gradient(90deg,var(--color-green-30),var(--color-green-50))"></div>
+        <span class="absolute top-0 h-full w-px bg-white/25" style="left:25%"></span>
+        <span class="absolute top-0 h-full w-px bg-white/25" style="left:50%"></span>
+        <span class="absolute top-0 h-full w-px bg-white/25" style="left:75%"></span>
+        <span class="absolute -top-1 size-4 rounded-full bg-white shadow-[var(--shadow-progress-knob)]"
+              style="left:10.6%;transform:translateX(-50%);box-shadow:0 0 0 4px var(--color-green-50),var(--shadow-progress-knob)"></span>
+      </div>
+      <div class="mt-2 flex justify-between text-caption text-white/50">
+        <span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+      </div>
+      <p class="mt-3 text-label text-white/90">Every touch counts.</p>
+    </div>
+  </section>
+
+  <!-- Top 5 -->
+  <section class="mt-6 md:mt-10">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <h2 class="plex font-semibold text-title text-fg">Top scored properties to call today</h2>
+      <span class="plex font-medium text-count text-fg-subtle">5 to call</span>
+    </div>
+
+    <div class="mt-4 space-y-3">
+      <!-- card -->
+      <article class="rounded-card bg-surface border border-line overflow-hidden">
+        <div class="p-4 md:pt-[22px] md:px-6 md:pb-[18px] flex items-start gap-3 md:gap-4">
+          <div class="grid place-items-center size-12 md:size-16 rounded-lg md:rounded-card border border-line shrink-0">
+            <svg class="size-6 text-fg-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="plex font-semibold text-title text-fg truncate">Marisol Vega</h3>
+              <span class="inline-flex items-center gap-1 h-6 px-1.5 rounded-badge bg-blue-10 text-blue-70 plex font-semibold text-badge">
+                <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                Callback today
+              </span>
+            </div>
+            <p class="mt-0.5 flex items-center gap-1.5 text-body text-fg-muted">
+              <svg class="size-4 text-fg-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+              1420 Harrison St, Oakland, CA 94612
+            </p>
+          </div>
+          <button class="grid place-items-center size-10 md:size-[52px] rounded-sm md:rounded-md bg-subtle shrink-0">
+            <svg class="size-5 text-fg-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="border-t border-line p-4 md:pt-4 md:px-6 md:pb-5">
+          <p class="font-semibold text-label text-fg-subtle">Why call now</p>
+          <ul class="mt-1.5 space-y-1 text-body text-fg">
+            <li>An existing 3.99% loan comes due in 26 days.</li>
+            <li>The same owner has held this building for 15 years.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- card, do-not-contact marked mid-day — stays in the five -->
+      <article class="rounded-card bg-surface border border-line overflow-hidden">
+        <div class="p-4 md:pt-[22px] md:px-6 md:pb-[18px] flex items-start gap-3 md:gap-4">
+          <div class="grid place-items-center size-12 md:size-16 rounded-lg md:rounded-card border border-line shrink-0">
+            <svg class="size-6 text-fg-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="plex font-semibold text-title text-fg truncate">Oakland Harbour Holdings LLC</h3>
+              <span class="inline-flex items-center gap-1 h-6 px-1.5 rounded-badge bg-red-10 text-red-70 plex font-semibold text-badge">
+                <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="m5 5 14 14"/></svg>
+                Do not contact
+              </span>
+              <span class="inline-flex items-center h-6 px-1.5 rounded-badge bg-teal-10 text-teal-80 plex font-semibold text-badge">New mailing address</span>
+            </div>
+            <p class="mt-0.5 flex items-center gap-1.5 text-body text-fg-muted">
+              <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+              2201 Broadway, Oakland, CA 94612
+            </p>
+          </div>
+          <button class="grid place-items-center size-10 md:size-[52px] rounded-sm md:rounded-md bg-subtle shrink-0">
+            <svg class="size-5 text-fg-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="border-t border-line p-4 md:pt-4 md:px-6 md:pb-5">
+          <p class="font-semibold text-label text-fg-subtle">Why call now</p>
+          <ul class="mt-1.5 space-y-1 text-body text-fg">
+            <li>The owner's mail goes to Oakland, CA, not to the building.</li>
+            <li>The same owner has held this building for 38 years.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- card, logged -->
+      <article class="rounded-card bg-surface border border-line overflow-hidden">
+        <div class="p-4 md:pt-[22px] md:px-6 md:pb-[18px] flex items-start gap-3 md:gap-4">
+          <div class="grid place-items-center size-12 md:size-16 rounded-lg md:rounded-card border border-line shrink-0">
+            <svg class="size-6 text-fg-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="plex font-semibold text-title text-fg truncate">Theodore Nakamura</h3>
+              <span class="inline-flex items-center gap-1 h-6 px-1.5 rounded-badge bg-green-10 text-green-80 plex font-semibold text-badge">
+                <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg>
+                Logged
+              </span>
+              <span class="inline-flex items-center h-6 px-1.5 rounded-badge bg-grey-10 text-grey-90 plex font-semibold text-badge">Recently contacted</span>
+            </div>
+            <p class="mt-0.5 flex items-center gap-1.5 text-body text-fg-muted">
+              <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+              501 12th St, Oakland, CA 94607
+            </p>
+          </div>
+          <button class="grid place-items-center size-10 md:size-[52px] rounded-sm md:rounded-md bg-subtle shrink-0">
+            <svg class="size-5 text-fg-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="border-t border-line p-4 md:pt-4 md:px-6 md:pb-5">
+          <p class="font-semibold text-label text-fg-subtle">Why call now</p>
+          <ul class="mt-1.5 space-y-1 text-body text-fg">
+            <li>A document was recorded on this property in Sep 2026.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Follow-ups -->
+  <section class="mt-6 md:mt-10">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <h2 class="plex font-semibold text-title text-fg">Follow-ups for today · Callbacks you set</h2>
+      <span class="plex font-medium text-count text-fg-subtle">4 due</span>
+    </div>
+
+    <div class="mt-4 space-y-3">
+      <article class="rounded-card bg-surface border border-line p-4 md:px-6 md:py-[22px] flex items-start gap-3 md:gap-4">
+        <div class="grid place-items-center size-12 md:size-16 rounded-lg md:rounded-card border border-line shrink-0">
+          <svg class="size-6 text-fg-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="plex font-semibold text-title text-fg truncate">Priya Raghunathan</h3>
+            <span class="inline-flex items-center h-6 px-1.5 rounded-badge bg-amber-10 text-amber-90 plex font-semibold text-badge">Overdue</span>
+          </div>
+          <p class="mt-1 font-semibold text-label text-fg-subtle">Your callback</p>
+          <p class="text-body text-fg">Promised Nov 20 — she asked for the Broadway comps first.</p>
+        </div>
+        <button class="grid place-items-center size-10 md:size-[52px] rounded-sm md:rounded-md bg-subtle shrink-0">
+          <svg class="size-5 text-fg-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </article>
+
+      <article class="rounded-card bg-surface border border-line p-4 md:px-6 md:py-[22px] flex items-start gap-3 md:gap-4">
+        <div class="grid place-items-center size-12 md:size-16 rounded-lg md:rounded-card border border-line shrink-0">
+          <svg class="size-6 text-fg-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h3 class="plex font-semibold text-title text-fg truncate">Calvin Ode</h3>
+          <p class="mt-1 font-semibold text-label text-fg-subtle">Your callback</p>
+          <p class="text-body text-fg">Promised today — wanted to talk after his partner's back.</p>
+        </div>
+        <button class="grid place-items-center size-10 md:size-[52px] rounded-sm md:rounded-md bg-subtle shrink-0">
+          <svg class="size-5 text-fg-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </article>
+    </div>
+
+    <button class="mt-3 font-semibold text-body text-link">Show 2 more follow-ups</button>
+  </section>
+
+  <!-- Keep calling -->
+  <section class="mt-6 md:mt-10">
+    <div class="rounded-card border border-line bg-surface p-5 md:p-6">
+      <p class="plex font-semibold text-eyebrow-sm uppercase text-fg-subtle">Keep calling</p>
+      <h3 class="mt-1 plex font-semibold text-title text-fg">You've worked all five</h3>
+      <p class="mt-1 text-body text-fg-muted">More owners are waiting in the open list. Nothing is scored for you until tomorrow, so pick by filter.</p>
+      <button class="mt-4 h-12 px-5 rounded-md bg-accent text-white font-semibold text-ui">Open Properties</button>
+    </div>
+  </section>
+
+  <!-- D-10 Just logged -->
+  <div class="mt-6 rounded-card border-[1.5px] bg-green-10 border-green-30 py-2 pl-4 pr-3 flex flex-wrap items-center gap-3">
+    <svg class="size-5 shrink-0 text-green-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg>
+    <p class="font-semibold text-ui text-green-80">Call logged for Theodore Nakamura · 2:14pm</p>
+    <span class="ml-auto inline-flex items-center h-6 px-2 rounded-badge bg-surface text-fg plex font-semibold text-caption">9 calls</span>
+  </div>
+
+  <!-- ========== GALLERY ========== -->
+  <section class="mt-12 pt-8 border-t border-line">
+    <p class="plex font-semibold text-eyebrow uppercase text-fg-subtle">Template inventory</p>
+    <h2 class="mt-1 plex font-semibold text-title text-fg">Every shared piece a screen can reach for</h2>
+
+    <div class="mt-5 grid gap-5 md:grid-cols-2">
+      <div class="rounded-card bg-surface border border-line p-5">
+        <p class="font-semibold text-label text-fg-subtle mb-3">Badges · all seven</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center h-6 px-1.5 rounded-badge bg-blue-10 text-blue-70 plex font-semibold text-badge">Callback today</span>
+          <span class="inline-flex items-center h-6 px-1.5 rounded-badge bg-green-10 text-green-80 plex font-semibold text-badge">Logged</span>
+          <span class="inline-flex items-center h-6 px-1.5 rounded-badge bg-amber-10 text-amber-90 plex font-semibold text-badge">Overdue</span>
+          <span class="inline-flex items-center h-6 px-1.5 rounded-badge bg-red-10 text-red-70 plex font-semibold text-badge">Do not contact</span>
+          <span class="inline-flex items-center h-6 px-1.5 rounded-badge bg-grey-10 text-grey-90 plex font-semibold text-badge">Recently contacted</span>
+          <span class="inline-flex items-center h-6 px-1.5 rounded-badge bg-teal-10 text-teal-80 plex font-semibold text-badge">New mailing address</span>
+          <span class="inline-flex items-center h-6 px-1.5 rounded-badge bg-amber-10 text-amber-90 plex font-semibold text-badge">Draft log</span>
+        </div>
+      </div>
+
+      <div class="rounded-card bg-surface border border-line p-5">
+        <p class="font-semibold text-label text-fg-subtle mb-3">Buttons · 32 / 48 / 56, outlined, dark, disabled</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="h-8 px-3 rounded-sm bg-accent text-white font-semibold text-body">Small</button>
+          <button class="h-12 px-5 rounded-md bg-accent text-white font-semibold text-ui">Medium</button>
+          <button class="h-14 px-5 rounded-lg bg-accent text-white font-semibold text-ui">Large</button>
+          <button class="h-12 px-5 rounded-md border border-line-strong font-semibold text-ui text-fg">Outlined</button>
+          <button class="h-8 px-3 rounded-sm bg-carbon-90 text-white font-semibold text-body">Dark</button>
+          <button disabled class="h-12 px-5 rounded-md bg-grey-10 text-grey-50 font-semibold text-ui">Disabled</button>
+        </div>
+      </div>
+
+      <div class="rounded-card bg-surface border border-line p-5 md:col-span-2">
+        <p class="font-semibold text-label text-fg-subtle mb-3">Notification bars · D-08 and D-09 are phase 2, shown for reference only</p>
+        <div class="space-y-2">
+          <div class="rounded-card border-[1.5px] bg-amber-10 border-amber-border py-2 pl-4 pr-3 flex items-center gap-3 opacity-60">
+            <svg class="size-5 shrink-0 text-amber-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            <p class="font-semibold text-ui text-amber-90">D-08 Unfinished log — phase 2, do not build</p>
+          </div>
+          <div class="rounded-card border-[1.5px] bg-grey-10 border-line-strong py-2 pl-4 pr-3 flex items-center gap-3 opacity-60">
+            <svg class="size-5 shrink-0 text-fg-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m5 5 14 14"/></svg>
+            <p class="font-semibold text-ui text-fg">D-09 Offline — phase 2, do not build</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-card bg-surface border border-line p-5 md:col-span-2">
+        <p class="font-semibold text-label text-fg-subtle mb-3">Type scale</p>
+        <div class="space-y-1">
+          <p class="plex font-semibold text-display-lg text-fg">56 / 64 display-lg</p>
+          <p class="plex font-semibold text-display-md text-fg">44 / 52 display-md</p>
+          <p class="plex font-semibold text-display-sm text-fg">36 / 44 display-sm</p>
+          <p class="plex font-semibold text-display-xs text-fg">24 / 32 display-xs</p>
+          <p class="plex font-semibold text-stat-label text-fg">20 / 28 stat-label</p>
+          <p class="plex font-semibold text-title text-fg">18 / 26 title</p>
+          <p class="plex font-medium text-count text-fg">16 / 24 count, Plex Medium</p>
+          <p class="font-semibold text-ui text-fg">16 / 24 ui, Open Sans SemiBold</p>
+          <p class="text-body text-fg">14 / 20 body, Open Sans Regular</p>
+          <p class="font-semibold text-label text-fg">13 / 18 label</p>
+          <p class="text-caption text-fg">12 / 16 caption</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+</div>
+
+<script>
+  var st=document.querySelectorAll('.st');
+  function sel(b){st.forEach(function(x){x.className=x.className.replace(' bg-canvas text-fg','');});
+    b.className+=' bg-canvas text-fg';}
+  st.forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('[data-state]').forEach(function(d){d.classList.remove('is-on');});
+    document.querySelector('[data-state="'+b.dataset.go+'"]').classList.add('is-on');
+    sel(b);};});
+  sel(st[0]);
+  var w=document.getElementById('w'),app=document.getElementById('app'),narrow=false;
+  w.onclick=function(){narrow=!narrow;app.classList.toggle('frame-sm',narrow);
+    w.textContent=narrow?'Desktop width':'Mobile width';};
+  var a=document.getElementById('avatar'),m=document.getElementById('menu');
+  a.onclick=function(e){e.stopPropagation();m.classList.toggle('hidden');};
+  document.addEventListener('click',function(){m.classList.add('hidden');});
+</script>
+</body>
+</html>
